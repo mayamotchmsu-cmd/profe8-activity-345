@@ -1,3 +1,5 @@
+// Activity 3: Forms & Input Handling
+// Registration form with name, email, password, confirm password and role dropdown.
 import 'package:flutter/material.dart';
 
 class RegistrationScreen extends StatefulWidget {
@@ -37,8 +39,8 @@ class _RegistrationScreenState extends State<RegistrationScreen> {
         setState(() {
           _isLoading = false;
         });
-        // Navigate back to login screen after successful registration
-        Navigator.pop(context);
+        // Navigate to home after successful registration
+        Navigator.pushReplacementNamed(context, '/home');
       });
     }
   }

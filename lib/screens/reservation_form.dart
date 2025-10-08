@@ -1,3 +1,5 @@
+// Activity 3: Forms & Input Handling
+// Reservation form demonstrates date/time pickers, numeric inputs, and form submission.
 import 'package:flutter/material.dart';
 
 class ReservationForm extends StatefulWidget {

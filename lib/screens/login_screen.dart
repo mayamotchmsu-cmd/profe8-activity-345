@@ -1,6 +1,6 @@
+// Activity 3: Forms & Input Handling
+// Login form with email/password validation using a GlobalKey<FormState>.
 import 'package:flutter/material.dart';
-import 'registration_screen.dart';
-import 'home_screen.dart';
 
 class LoginScreen extends StatefulWidget {
   const LoginScreen({super.key});
@@ -32,11 +32,8 @@ class _LoginScreenState extends State<LoginScreen> {
         setState(() {
           _isLoading = false;
         });
-        // Navigate to home screen after successful login
-        Navigator.pushReplacement(
-          context,
-          MaterialPageRoute(builder: (context) => const HomeScreen()),
-        );
+        // Navigate to home screen after successful login (named route)
+        Navigator.pushReplacementNamed(context, '/home');
       });
     }
   }
@@ -112,12 +109,7 @@ class _LoginScreenState extends State<LoginScreen> {
                   const SizedBox(height: 16),
                   TextButton(
                     onPressed: () {
-                      Navigator.push(
-                        context,
-                        MaterialPageRoute(
-                          builder: (context) => const RegistrationScreen(),
-                        ),
-                      );
+                      Navigator.pushNamed(context, '/register');
                     },
                     child: const Text('Don\'t have an account? Register'),
                   ),

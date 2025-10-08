@@ -1,3 +1,7 @@
+// Activity 3: Forms & Input Handling
+// This file implements the Catering Order form used in Activity 3.
+// It demonstrates TextFormField, Checkboxes, Date/Time pickers, form validation,
+// a GlobalKey<FormState> and local in-memory submission handling.
 import 'package:flutter/material.dart';
 
 class MenuItem {

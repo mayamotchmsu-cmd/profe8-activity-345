@@ -1,21 +1,98 @@
 import 'package:flutter/material.dart';
 import 'theme/app_theme.dart';
+import 'theme/theme_notifier.dart';
 import 'screens/login_screen.dart';
+import 'screens/home_screen.dart';
+import 'screens/about.dart';
+import 'screens/contact.dart';
+import 'screens/tabs_screen.dart';
+import 'screens/profile_screen.dart';
+import 'screens/settings_screen.dart';
+import 'screens/push_demo_a.dart';
+import 'screens/registration_screen.dart';
+import 'screens/activity5.dart';
 
 void main() {
   runApp(const CateringServiceApp());
 }
 
-class CateringServiceApp extends StatelessWidget {
+class CateringServiceApp extends StatefulWidget {
   const CateringServiceApp({super.key});
 
   @override
+  State<CateringServiceApp> createState() => _CateringServiceAppState();
+}
+
+class _CateringServiceAppState extends State<CateringServiceApp> {
+  late ThemeNotifier _notifier;
+
+  @override
+  void initState() {
+    super.initState();
+    // Start with default primary color from AppTheme
+    _notifier = ThemeNotifier.instance;
+    _notifier.setColor(AppTheme.primaryColor); // ensure default
+    _notifier.load();
+  }
+
+  @override
+  void dispose() {
+    // nothing to dispose for now
+    super.dispose();
+  }
+
+  @override
   Widget build(BuildContext context) {
-    return MaterialApp(
-      title: 'Catering Service App',
-      theme: AppTheme.themeData,
-      home: const LoginScreen(),
-      debugShowCheckedModeBanner: false,
+    return AnimatedBuilder(
+      animation: _notifier,
+      builder: (context, _) {
+        final theme = ThemeData(
+          colorScheme: ColorScheme.fromSeed(seedColor: _notifier.color),
+          primaryColor: _notifier.color,
+          appBarTheme: AppBarTheme(
+            backgroundColor: _notifier.color,
+            foregroundColor: Colors.white,
+          ),
+          elevatedButtonTheme: ElevatedButtonThemeData(
+            style: ElevatedButton.styleFrom(
+              backgroundColor: _notifier.color,
+              foregroundColor: Colors.white,
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(8),
+              ),
+            ),
+          ),
+          cardColor: _notifier.color.withOpacity(0.06),
+          inputDecorationTheme: InputDecorationTheme(
+            border: OutlineInputBorder(borderRadius: BorderRadius.circular(8)),
+            focusedBorder: OutlineInputBorder(
+              borderRadius: BorderRadius.circular(8),
+              borderSide: BorderSide(color: _notifier.color),
+            ),
+            filled: true,
+            fillColor: Colors.white,
+          ),
+        );
+
+        return MaterialApp(
+          title: 'Catering Service App',
+          theme: theme,
+          initialRoute: '/login',
+          routes: {
+            '/login': (context) => const LoginScreen(),
+            '/home': (context) => const HomeScreen(),
+            '/register': (context) => const RegistrationScreen(),
+            '/about': (context) => const AboutScreen(),
+            '/contact': (context) => const ContactScreen(),
+            '/tabs': (context) => const TabsDemo(),
+            '/profile': (context) => const ProfileScreen(),
+            '/settings': (context) => const SettingsScreen(),
+            '/pushA': (context) => const PushDemoA(),
+            '/activity5': (context) => const Activity5Screen(),
+          },
+          debugShowCheckedModeBanner: false,
+        );
+      },
     );
   }
 }

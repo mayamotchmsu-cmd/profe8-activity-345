@@ -1,7 +1,9 @@
+// Activity 4: Navigation (Drawer, Bottom Tabs, TabBar)
+// HomeScreen combines Drawer + BottomNavigationBar and acts as the main hub after login.
 import 'package:flutter/material.dart';
 import 'catering_order_form.dart';
-import 'reservation_form.dart';
-import 'order_tracking.dart';
+import 'profile_screen.dart';
+import 'settings_screen.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
@@ -15,8 +17,8 @@ class _HomeScreenState extends State<HomeScreen> {
 
   static final List<Widget> _screens = [
     const CateringOrderForm(),
-    const ReservationForm(),
-    const OrderTrackingScreen(),
+    const ProfileScreen(),
+    const SettingsScreen(),
   ];
 
   void _onItemTapped(int index) {
@@ -28,6 +30,65 @@ class _HomeScreenState extends State<HomeScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      appBar: AppBar(title: const Text('Catering Home')),
+      drawer: Drawer(
+        child: ListView(
+          padding: EdgeInsets.zero,
+          children: [
+            const DrawerHeader(
+              decoration: BoxDecoration(color: Colors.deepOrange),
+              child: Text(
+                'Menu',
+                style: TextStyle(color: Colors.white, fontSize: 24),
+              ),
+            ),
+            ListTile(
+              leading: const Icon(Icons.home),
+              title: const Text('Home'),
+              onTap: () {
+                Navigator.pop(context);
+              },
+            ),
+            ListTile(
+              leading: const Icon(Icons.info),
+              title: const Text('About'),
+              onTap: () {
+                Navigator.pop(context);
+                Navigator.pushNamed(context, '/about');
+              },
+            ),
+            ListTile(
+              leading: const Icon(Icons.contact_mail),
+              title: const Text('Contact'),
+              onTap: () {
+                Navigator.pop(context);
+                Navigator.pushNamed(context, '/contact');
+              },
+            ),
+            ListTile(
+              leading: const Icon(Icons.swap_calls),
+              title: const Text('Push Demo'),
+              onTap: () {
+                Navigator.pop(context);
+                Navigator.pushNamed(context, '/pushA');
+              },
+            ),
+            const Divider(),
+            ListTile(
+              leading: const Icon(Icons.logout),
+              title: const Text('Logout'),
+              onTap: () {
+                Navigator.pop(context);
+                Navigator.pushNamedAndRemoveUntil(
+                  context,
+                  '/login',
+                  (route) => false,
+                );
+              },
+            ),
+          ],
+        ),
+      ),
       body: _screens[_selectedIndex],
       bottomNavigationBar: BottomNavigationBar(
         items: const <BottomNavigationBarItem>[
@@ -35,14 +96,21 @@ class _HomeScreenState extends State<HomeScreen> {
             icon: Icon(Icons.restaurant_menu),
             label: 'Order',
           ),
-          BottomNavigationBarItem(icon: Icon(Icons.event), label: 'Reserve'),
+          BottomNavigationBarItem(icon: Icon(Icons.person), label: 'Profile'),
           BottomNavigationBarItem(
-            icon: Icon(Icons.track_changes),
-            label: 'Track',
+            icon: Icon(Icons.settings),
+            label: 'Settings',
           ),
         ],
         currentIndex: _selectedIndex,
         onTap: _onItemTapped,
+      ),
+      floatingActionButton: FloatingActionButton(
+        onPressed: () {
+          // Demo: go to Tabs inside AppBar
+          Navigator.pushNamed(context, '/tabs');
+        },
+        child: const Icon(Icons.tab),
       ),
     );
   }
