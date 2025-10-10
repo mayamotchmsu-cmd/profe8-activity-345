@@ -116,6 +116,7 @@ class _CateringOrderFormState extends State<CateringOrderForm> {
 
       // TODO: Implement order submission logic
       Future.delayed(const Duration(seconds: 2), () {
+        if (!mounted) return;
         setState(() {
           _isLoading = false;
         });

@@ -36,6 +36,7 @@ class _RegistrationScreenState extends State<RegistrationScreen> {
       });
       // TODO: Implement actual registration logic
       Future.delayed(const Duration(seconds: 2), () {
+        if (!mounted) return;
         setState(() {
           _isLoading = false;
         });

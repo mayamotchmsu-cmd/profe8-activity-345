@@ -7,9 +7,7 @@ class ThemeNotifier extends ChangeNotifier {
   static ThemeNotifier? _instance;
 
   static ThemeNotifier get instance {
-    if (_instance == null) {
-      _instance = ThemeNotifier(const Color(0xFF8B1D1D));
-    }
+    _instance ??= ThemeNotifier(const Color(0xFF8B1D1D));
     return _instance!;
   }
 
@@ -20,8 +18,8 @@ class ThemeNotifier extends ChangeNotifier {
   Future<void> load() async {
     final prefs = await SharedPreferences.getInstance();
     if (prefs.containsKey(_key)) {
-      final int value = prefs.getInt(_key) ?? _color.value;
-      _color = Color(value);
+      final int stored = prefs.getInt(_key) ?? _color.toARGB32();
+      _color = Color(stored);
       notifyListeners();
     }
   }
@@ -30,7 +28,7 @@ class ThemeNotifier extends ChangeNotifier {
     _color = color;
     notifyListeners();
     final prefs = await SharedPreferences.getInstance();
-    await prefs.setInt(_key, color.value);
+    await prefs.setInt(_key, color.toARGB32());
   }
 
   Future<void> resetToDefault(Color defaultColor) async {

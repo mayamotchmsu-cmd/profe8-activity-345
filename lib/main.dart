@@ -1,6 +1,18 @@
 import 'package:flutter/material.dart';
 import 'theme/app_theme.dart';
 import 'theme/theme_notifier.dart';
+import 'package:provider/provider.dart';
+import 'providers/cart_provider.dart';
+import 'providers/theme_provider.dart';
+import 'providers/todo_provider.dart';
+import 'screens/todo_screen.dart';
+import 'screens/media_screen.dart';
+import 'screens/video_player_screen.dart';
+import 'screens/chewie_video_screen.dart';
+import 'screens/audio_player_screen.dart';
+import 'screens/icons_demo_screen.dart';
+import 'screens/shop_screen.dart';
+import 'screens/cart_screen.dart';
 import 'screens/login_screen.dart';
 import 'screens/home_screen.dart';
 import 'screens/about.dart';
@@ -62,7 +74,8 @@ class _CateringServiceAppState extends State<CateringServiceApp> {
               ),
             ),
           ),
-          cardColor: _notifier.color.withOpacity(0.06),
+          // Use withAlpha to avoid deprecated withOpacity precision-loss warning
+          cardColor: _notifier.color.withAlpha((0.06 * 255).round()),
           inputDecorationTheme: InputDecorationTheme(
             border: OutlineInputBorder(borderRadius: BorderRadius.circular(8)),
             focusedBorder: OutlineInputBorder(
@@ -74,23 +87,44 @@ class _CateringServiceAppState extends State<CateringServiceApp> {
           ),
         );
 
-        return MaterialApp(
-          title: 'Catering Service App',
-          theme: theme,
-          initialRoute: '/login',
-          routes: {
-            '/login': (context) => const LoginScreen(),
-            '/home': (context) => const HomeScreen(),
-            '/register': (context) => const RegistrationScreen(),
-            '/about': (context) => const AboutScreen(),
-            '/contact': (context) => const ContactScreen(),
-            '/tabs': (context) => const TabsDemo(),
-            '/profile': (context) => const ProfileScreen(),
-            '/settings': (context) => const SettingsScreen(),
-            '/pushA': (context) => const PushDemoA(),
-            '/activity5': (context) => const Activity5Screen(),
-          },
-          debugShowCheckedModeBanner: false,
+        return MultiProvider(
+          providers: [
+            ChangeNotifierProvider(create: (_) => CartProvider()),
+            ChangeNotifierProvider(create: (_) => ThemeProvider()),
+            ChangeNotifierProvider(create: (_) => TodoProvider()),
+          ],
+          child: Consumer<ThemeProvider>(
+            builder: (context, themeProv, _) {
+              return MaterialApp(
+                title: 'Catering Service App',
+                theme: theme,
+                darkTheme: ThemeData.dark(),
+                themeMode: themeProv.isDark ? ThemeMode.dark : ThemeMode.light,
+                initialRoute: '/login',
+                routes: {
+                  '/login': (context) => const LoginScreen(),
+                  '/home': (context) => const HomeScreen(),
+                  '/shop': (context) => const ShopScreen(),
+                  '/cart': (context) => const CartScreen(),
+                  '/todo': (context) => const TodoScreen(),
+                  '/register': (context) => const RegistrationScreen(),
+                  '/about': (context) => const AboutScreen(),
+                  '/contact': (context) => const ContactScreen(),
+                  '/tabs': (context) => const TabsDemo(),
+                  '/profile': (context) => const ProfileScreen(),
+                  '/settings': (context) => const SettingsScreen(),
+                  '/pushA': (context) => const PushDemoA(),
+                  '/activity5': (context) => const Activity5Screen(),
+                  '/media': (context) => const MediaScreen(),
+                  '/video': (context) => const VideoPlayerScreen(),
+                  '/chewie': (context) => const ChewieVideoScreen(),
+                  '/audioplay': (context) => const AudioPlayerScreen(),
+                  '/icons': (context) => const IconsDemoScreen(),
+                },
+                debugShowCheckedModeBanner: false,
+              );
+            },
+          ),
         );
       },
     );

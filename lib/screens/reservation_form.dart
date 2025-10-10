@@ -66,6 +66,7 @@ class _ReservationFormState extends State<ReservationForm> {
 
       // TODO: Implement reservation submission logic
       Future.delayed(const Duration(seconds: 2), () {
+        if (!mounted) return;
         setState(() {
           _isLoading = false;
         });
@@ -142,7 +143,7 @@ class _ReservationFormState extends State<ReservationForm> {
             ),
             const SizedBox(height: 16),
             DropdownButtonFormField<String>(
-              value: _selectedVenue,
+              initialValue: _selectedVenue,
               decoration: const InputDecoration(
                 labelText: 'Venue Type',
                 prefixIcon: Icon(Icons.location_on),

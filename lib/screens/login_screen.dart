@@ -29,6 +29,7 @@ class _LoginScreenState extends State<LoginScreen> {
       });
       // TODO: Implement actual login logic
       Future.delayed(const Duration(seconds: 2), () {
+        if (!mounted) return;
         setState(() {
           _isLoading = false;
         });
