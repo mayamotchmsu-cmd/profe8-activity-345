@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import '../theme/theme_notifier.dart';
 import '../theme/app_theme.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 // Activity 4: Settings UI demo with pastel color options
 class SettingsScreen extends StatefulWidget {
@@ -124,6 +125,23 @@ class _SettingsScreenState extends State<SettingsScreen> {
                 });
               },
               child: const Text('Reset to default'),
+            ),
+            const SizedBox(height: 8),
+            ElevatedButton(
+              style: ElevatedButton.styleFrom(backgroundColor: Colors.redAccent),
+              onPressed: () async {
+                final prefs = await SharedPreferences.getInstance();
+                await prefs.remove('is_dark_theme');
+                await prefs.remove('todo_items_json');
+                await prefs.remove('cart_items_json');
+                // Also reset in-memory providers
+                ThemeNotifier.instance.resetToDefault(AppTheme.primaryColor);
+                setState(() {
+                  _selectedColor = AppTheme.primaryColor;
+                });
+                ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('Stored data cleared')));
+              },
+              child: const Text('Reset stored data'),
             ),
           ],
         ),

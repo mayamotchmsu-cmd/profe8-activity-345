@@ -1,5 +1,10 @@
+import 'dart:convert';
+
 import 'package:flutter/foundation.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 import '../models/product.dart';
+
+const _kCartKey = 'cart_items_json';
 
 class CartItem {
   final String id;
@@ -11,6 +16,10 @@ class CartItem {
 
 class CartProvider extends ChangeNotifier {
   final Map<String, CartItem> _items = {};
+
+  CartProvider() {
+    _load();
+  }
 
   Map<String, CartItem> get items => Map.unmodifiable(_items);
 
@@ -30,6 +39,7 @@ class CartProvider extends ChangeNotifier {
         product: product,
       );
     }
+    _save();
     notifyListeners();
   }
 
@@ -41,11 +51,40 @@ class CartProvider extends ChangeNotifier {
     } else {
       _items.remove(product.id);
     }
+    _save();
     notifyListeners();
   }
 
   void clear() {
     _items.clear();
+    _save();
     notifyListeners();
+  }
+
+  Future<void> _save() async {
+    final prefs = await SharedPreferences.getInstance();
+    final list = _items.values.map((it) => {
+          'product': {'id': it.product.id, 'name': it.product.name, 'price': it.product.price},
+          'quantity': it.quantity,
+        }).toList();
+    await prefs.setString(_kCartKey, jsonEncode(list));
+  }
+
+  Future<void> _load() async {
+    final prefs = await SharedPreferences.getInstance();
+    if (!prefs.containsKey(_kCartKey)) return;
+    final raw = prefs.getString(_kCartKey);
+    if (raw == null) return;
+    try {
+      final decoded = jsonDecode(raw) as List<dynamic>;
+      _items.clear();
+      for (final e in decoded) {
+        final p = e['product'];
+        final prod = Product(id: p['id'] as String, name: p['name'] as String, price: (p['price'] as num).toDouble());
+        final qty = e['quantity'] as int;
+        _items[prod.id] = CartItem(id: DateTime.now().toIso8601String(), product: prod, quantity: qty);
+      }
+      notifyListeners();
+    } catch (_) {}
   }
 }
